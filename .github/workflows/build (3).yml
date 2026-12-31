@@ -1,0 +1,30 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get face image
+        run: |
+          git clone --depth 1 https://github.com/adamrachidi6546-del/jarvis-face.git /tmp/face
+          mkdir -p src/main/assets
+          cp /tmp/face/davinci*.jpg src/main/assets/face.jpg
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p src/main/res/drawable-nodpi
+          convert src/main/assets/face.jpg -resize 512x512^ -gravity center -extent 512x512 src/main/res/drawable-nodpi/icon.png
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-apk
+          path: build/outputs/apk/debug/*.apk
