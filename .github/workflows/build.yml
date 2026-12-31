@@ -11,7 +11,11 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/adamrachidi6546-del/jarvis-face.git /tmp/face
           mkdir -p src/main/assets
-          cp "$(ls /tmp/face/*.jpg | head -n 1)" src/main/assets/face.jpg
+          cp /tmp/face/davinci*.jpg src/main/assets/face.jpg
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p src/main/res/drawable-nodpi
+          convert src/main/assets/face.jpg -resize 512x512^ -gravity center -extent 512x512 src/main/res/drawable-nodpi/icon.png
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
