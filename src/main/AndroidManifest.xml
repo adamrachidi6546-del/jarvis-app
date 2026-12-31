@@ -19,6 +19,7 @@
 
     <application
         android:label="JARVIS"
+        android:icon="@drawable/icon"
         android:theme="@android:style/Theme.Black.NoTitleBar">
         <activity android:name=".MainActivity"
             android:exported="true"
